@@ -110,7 +110,7 @@ landmark, or archaeological/natural site with coordinates.
 
 ```sql
 CREATE TABLE places (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  id TEXT PRIMARY KEY,                      -- stable external id: 'wd:Q123' or 'place:slug'
   wikidata_id TEXT UNIQUE,
   osm_id BIGINT UNIQUE,
   name TEXT NOT NULL,
@@ -145,7 +145,7 @@ CREATE TABLE places (
 ```sql
 CREATE TABLE place_profiles (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  place_id UUID NOT NULL REFERENCES places(id) ON DELETE CASCADE,
+  place_id TEXT NOT NULL REFERENCES places(id) ON DELETE CASCADE,
   category TEXT NOT NULL DEFAULT 'overview',
   summary_text TEXT NOT NULL,
   source_tags TEXT[] NOT NULL DEFAULT '{}',
@@ -156,7 +156,7 @@ CREATE INDEX idx_place_profiles_embedding ON place_profiles
   USING hnsw (embedding vector_cosine_ops) WITH (m = 16, ef_construction = 64);
 
 CREATE TABLE place_topics (
-  place_id UUID NOT NULL REFERENCES places(id) ON DELETE CASCADE,
+  place_id TEXT NOT NULL REFERENCES places(id) ON DELETE CASCADE,
   topic_key TEXT NOT NULL,                 -- normalized, e.g. 'potatoes'
   topic_label TEXT NOT NULL,               -- display, e.g. 'Potatoes'
   association TEXT NOT NULL,               -- 2–4 grounded sentences: why this place matters for the topic
