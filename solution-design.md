@@ -359,6 +359,13 @@ include `meta.tookMs`. IDs may contain `:` and are URL-encoded by the client.
 `useSearch` hook owns state machine: `idle | loading | success | empty | error`; stores up to 5 recent searches in
 `localStorage`. Detail drawer fetches `/api/places/:id` on demand with the search result as immediate fallback.
 
+### 6.4 Stable test hooks (frozen for Agent D)
+
+`data-testid` attributes: `search-input`, `search-submit`, `topic-chip` (+ `data-topic-key=`),
+`query-summary`, `results-panel`, `result-card` (+ `data-place-id=`), `map-marker` (+ `data-place-id=`),
+`place-drawer`, `place-drawer-title`, `place-association`, `loading-state`, `empty-state`, `error-state`.
+
+
 ---
 
 ## 7. Fixture dataset & ingestion
